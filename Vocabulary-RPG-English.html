@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vocabulary RPG — Tech Academy</title>
+<style>
+:root{--bg:#070c18;--panel:#101b2d;--panel2:#14243a;--line:#263d59;--cyan:#35ddff;--purple:#9a72ff;--muted:#9aadc5;--green:#50e3a4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#19244a 0%,transparent 38%),var(--bg);color:#f4f8ff;font-family:Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}
+aside{background:#0c1525;border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column}
+.logo{font-weight:900;letter-spacing:1.5px;font-size:19px;color:var(--cyan);margin:5px 8px 35px}.logo span{color:white}
+.nav-label{font-size:10px;color:#627894;letter-spacing:2px;margin:12px 10px}
+.nav button{width:100%;text-align:left;color:var(--muted);padding:13px 14px;border-radius:10px;background:transparent;margin:3px 0}
+.nav button.active,.nav button:hover{background:#15324a;color:var(--cyan)}
+.side-bottom{margin-top:auto;border:1px solid var(--line);border-radius:13px;padding:14px;color:var(--muted);font-size:12px;line-height:1.5}
+main{padding:30px;max-width:1500px;width:100%;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:26px}
+.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:800}.top h1{font-size:clamp(23px,3vw,34px);margin:7px 0}.sub{color:var(--muted);font-size:14px}
+.player{display:flex;gap:10px;flex-wrap:wrap}.pill{background:var(--panel);border:1px solid var(--line);padding:10px 14px;border-radius:11px;color:#dceaff;font-size:13px}.pill b{color:var(--cyan)}
+.hero{border:1px solid #285779;border-radius:18px;padding:27px;background:linear-gradient(115deg,rgba(16,53,83,.96),rgba(39,26,79,.92)),radial-gradient(circle at 90% 30%,#684ac5,transparent 30%);position:relative;overflow:hidden}
+.hero:after{content:"✦";position:absolute;right:7%;top:10px;font-size:150px;color:#a6f3ff18}
+.hero h2{font-size:clamp(21px,3vw,30px);margin:7px 0 10px}.hero p{color:#c1d3e8;max-width:620px;line-height:1.6;margin:0 0 19px}
+.primary{background:linear-gradient(100deg,#16bfe7,#7864f5);color:white;padding:12px 18px;border-radius:10px;font-weight:800;box-shadow:0 7px 25px #26bde733}
+.secondary{background:#1a2c44;color:#dceaff;border:1px solid var(--line);padding:11px 15px;border-radius:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0 27px}
+.stat,.card{background:linear-gradient(145deg,#111e31,#0d1728);border:1px solid var(--line);border-radius:14px;padding:17px}
+.stat small{color:var(--muted);font-size:10px;letter-spacing:1.3px}.stat strong{display:block;color:var(--cyan);font-size:26px;margin-top:8px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:28px 0 14px}.section-head h2{font-size:20px;margin:0}.section-head span{font-size:12px;color:var(--muted)}
+.world{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.zone{background:linear-gradient(145deg,#14243a,#0e1829);border:1px solid var(--line);border-radius:14px;padding:17px;min-height:150px;position:relative}
+.zone .num{color:var(--cyan);font-size:11px;letter-spacing:1.5px}.zone h3{margin:10px 0 7px;font-size:16px}.zone p{color:var(--muted);font-size:12px;line-height:1.5;margin:0 0 14px}.zone button{background:#17334b;color:var(--cyan);padding:8px 11px;border-radius:8px;font-size:12px}
+.zone.locked{opacity:.48}.zone.locked button{color:#a8b3c2;background:#202b3b}
+.progress{height:7px;background:#25354a;border-radius:10px;overflow:hidden;margin-top:10px}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--purple));width:0%}
+.page{display:none}.page.active{display:block}
+.term-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.term{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px}.term h3{margin:0 0 6px;color:var(--cyan)}.term small{color:var(--muted)}.term p{font-size:13px;line-height:1.55;color:#d2deed;min-height:60px}.term button{background:#1b3650;color:#aeefff;padding:8px 12px;border-radius:8px}
+.panel{max-width:760px;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:24px;margin:15px 0}
+.panel h2{margin:7px 0 5px}.definition{font-size:16px;line-height:1.7;color:#dbe8f8}.translation{color:var(--muted);font-size:13px}
+.example{border-left:3px solid var(--purple);padding:10px 14px;background:#171d36;border-radius:0 9px 9px 0;margin:15px 0;color:#d9d8ff;font-size:14px;line-height:1.6}
+.options{display:grid;gap:9px;margin:17px 0}.options button{background:#17273d;border:1px solid var(--line);padding:13px;text-align:left;border-radius:10px;color:#eaf3ff}.options button:hover{border-color:var(--cyan)}.options button.correct{border-color:var(--green);background:#12352f}.options button.wrong{border-color:#ff7777;background:#3a202b}
+.feedback{min-height:25px;color:var(--green);font-size:13px;margin:8px 0}
+.badge{display:inline-block;border:1px solid #2d6b7c;color:var(--cyan);border-radius:30px;padding:5px 9px;font-size:10px;letter-spacing:1px}
+.empty{color:var(--muted);line-height:1.6}
+@media(max-width:900px){.app{grid-template-columns:190px 1fr}.world,.term-grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.app{display:block}aside{padding:12px;position:sticky;top:0;z-index:5;border-right:0;border-bottom:1px solid var(--line)}.logo{margin:3px 8px 10px}.nav-label,.side-bottom{display:none}.nav{display:flex;overflow:auto;gap:5px}.nav button{white-space:nowrap;width:auto;padding:9px 11px;font-size:12px}.main{padding:18px}main{padding:18px}.top{align-items:flex-start;flex-direction:column}.world,.term-grid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:22px}.hero{padding:21px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="logo">VOCABULARY <span>RPG</span></div>
+  <div class="nav-label">ACADEMY MENU</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard">⌂ Dashboard</button>
+    <button data-page="academy">▦ Academy</button>
+    <button data-page="dictionary">▤ Dictionary</button>
+    <button data-page="missions">⚡ Missions</button>
+  </nav>
+  <div class="side-bottom">YOUR OBJECTIVE<br><b style="color:#35ddff">Learn. Explore. Level up.</b><br>Small steps build real knowledge.</div>
+</aside>
+<main>
+  <div class="top">
+    <div><div class="eyebrow">TECHNOLOGY LEARNING SIMULATOR</div><h1 id="pageTitle">Welcome to the Academy</h1><div class="sub" id="pageSub">Your journey into AI, IT and programming starts here.</div></div>
+    <div class="player"><div class="pill">LEVEL <b id="level">1</b></div><div class="pill">⚡ <b id="xp">0</b> XP</div><div class="pill">◈ <b id="coins">0</b> coins</div></div>
+  </div>
+
+  <section class="page active" id="dashboard">
+    <div class="hero">
+      <div class="eyebrow">MISSION 001 · FIRST CONTACT</div>
+      <h2>Become a Technology Master</h2>
+      <p>Learn important technology terms in Russian and English, understand how they work, and test your knowledge through short missions.</p>
+      <button class="primary" onclick="openTerm('API')">START LEARNING →</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><small>PLAYER LEVEL</small><strong id="statLevel">1</strong></div>
+      <div class="stat"><small>TOTAL EXPERIENCE</small><strong id="statXP">0 XP</strong></div>
+      <div class="stat"><small>COINS EARNED</small><strong id="statCoins">0</strong></div>
+      <div class="stat"><small>WORDS MASTERED</small><strong id="statWords">0</strong></div>
+    </div>
+    <div class="section-head"><h2>Explore the Academy</h2><span>7 learning zones</span></div>
+    <div class="world" id="world"></div>
+  </section>
+
+  <section class="page" id="academy">
+    <div class="section-head"><h2>Academy Library</h2><span>Learn at your own pace</span></div>
+    <div class="term-grid" id="termGrid"></div>
+  </section>
+
+  <section class="page" id="dictionary">
+    <div class="section-head"><h2>Personal Dictionary</h2><span>Terms you have studied</span></div>
+    <div class="term-grid" id="dictionaryGrid"></div>
+  </section>
+
+  <section class="page" id="missions">
+    <div class="panel">
+      <span class="badge">DAILY TRAINING</span>
+      <h2>Knowledge Check</h2>
+      <p class="translation">Answer a question to earn experience and coins.</p>
+      <div id="quizArea"></div>
+    </div>
+  </section>
+
+  <section class="page" id="lesson">
+    <button class="secondary" onclick="showPage('academy')">← Back to Academy</button>
+    <div class="panel" id="lessonPanel"></div>
+  </section>
+</main>
+</div>
+<script>
+const terms = [
+ {word:"API",full:"Application Programming Interface",zone:4,ru:"An API is a set of rules and methods that allows different software applications to exchange information.",en:"An API lets different software applications communicate with each other.",analogy:"Imagine a restaurant waiter: you give your order to the waiter, the waiter passes it to the kitchen, and then brings back the result. An API plays a similar role between software applications.",example:"A weather app can use an API to request the current temperature.",q:"What is an API commonly used for?",opts:["To let software applications exchange data","To increase screen size","To charge a computer"],a:0},
+ {word:"Token",full:"Token",zone:2,ru:"A token is a small unit of text that a language model processes. It can be a word, part of a word, or a punctuation mark.",en:"A token is a piece of text that a language model processes.",analogy:"Imagine splitting a sentence into small pieces. These pieces are similar to tokens. A token can be a whole word, part of a word, or punctuation.",example:"The length of a request to a language model is often measured in tokens.",q:"What best describes a token in an LLM?",opts:["A piece of text processed by a model","A physical keyboard button","A type of computer monitor"],a:0},
+ {word:"MCP",full:"Model Context Protocol",zone:5,ru:"MCP is an open protocol that helps AI applications connect to external tools and data sources in a standardized way.",en:"MCP is an open protocol for connecting AI applications to external tools and data sources.",analogy:"Imagine a universal connector: different devices can connect through one shared standard. MCP is similar, but it helps AI applications connect to tools and information.",example:"An AI application can use an MCP server to access approved files or tools.",q:"What does MCP help standardize?",opts:["Connecting AI applications to tools and data","Creating images on a monitor","Making a laptop charge faster"],a:0},
+ {word:"Distillation",full:"Knowledge Distillation",zone:3,ru:"Knowledge distillation is a training method in which a smaller model learns to imitate the behavior or outputs of a larger model.",en:"Knowledge distillation trains a smaller model to imitate a larger model's outputs or behavior.",analogy:"Imagine an experienced teacher helping a student learn the most important ideas from a large course. The student does not become the teacher, but learns to solve similar tasks.",example:"A compact model can be trained to produce outputs similar to a larger model, which can help when speed or lower resource use matters.",q:"What is the main idea of knowledge distillation?",opts:["Train a smaller model to imitate a larger one","Increase a computer’s physical memory","Translate a program into another language"],a:0},
+ {word:"Prompt",full:"Prompt",zone:2,ru:"A prompt is an instruction or request that a user gives to an AI model.",en:"A prompt is the instruction or input given to an AI model.",analogy:"A prompt is like a task you give to an assistant. The more clearly you explain what you need, the easier it is for the assistant to understand.",example:"'Explain APIs in simple words and give an example' is a prompt.",q:"What is a prompt?",opts:["An instruction or input for an AI model","The name of a graphics card","An image format"],a:0},
+ {word:"LLM",full:"Large Language Model",zone:1,ru:"A large language model is an AI model trained to work with language. It can understand prompts and generate text.",en:"A large language model is an AI model trained to understand and generate language.",analogy:"Imagine a powerful language system that has learned patterns from a very large collection of text.",example:"Chatbots powered by LLMs can answer questions and help write text.",q:"What is an LLM designed for?",opts:["To work with language and text","Only to store photos","To control electricity"],a:0},
+ {word:"RAG",full:"Retrieval-Augmented Generation",zone:7,ru:"RAG is an approach in which an AI system retrieves relevant information from an external source and then uses it to generate an answer.",en:"RAG retrieves relevant external information and uses it to generate a response.",analogy:"It is like answering a question after checking the right book or notes instead of relying only on memory.",example:"A company assistant can search its internal documentation before answering an employee's question.",q:"What does RAG do before generating an answer?",opts:["Retrieves relevant external information","Turns off the language model","Deletes the user’s question"],a:0},
+ {word:"JSON",full:"JavaScript Object Notation",zone:4,ru:"JSON is a text format used to store and exchange structured data.",en:"JSON is a text format for storing and exchanging structured data.",analogy:"Think of it as a neatly labeled box of information: every value has a name so software can understand what it means.",example:'{"name":"Alex","level":1} is an example of a JSON object.',q:"What is JSON used for?",opts:["To exchange structured data","To cool a processor","To generate passwords automatically"],a:0},
+ {word:"Fine-tuning",full:"Fine-tuning",zone:3,ru:"Fine-tuning is additional training of an already trained model on specialized data so it can adapt to a particular task.",en:"Fine-tuning further trains a pretrained model on task-specific data.",analogy:"It is like a professional who completes general education and then receives additional training in a specialized field.",example:"A model can be fine-tuned on legal documents to make it more useful for legal tasks.",q:"What happens during fine-tuning?",opts:["A pretrained model receives additional training","All data is deleted from the model","The computer monitor is changed"],a:0},
+ {word:"Inference",full:"Inference",zone:3,ru:"Inference is the process in which a trained model uses what it has learned to make a prediction or generate an output.",en:"Inference is when a trained model makes a prediction or generates an output.",analogy:"Training is like preparing for an exam. Inference is using what you learned to answer a question.",example:"When a chatbot responds to your message, the model is performing inference.",q:"What does inference mean in AI?",opts:["Using a trained model to produce an output","Teaching a person to type","Building a computer case"],a:0},
+ {word:"Machine Learning",full:"ML",zone:1,ru:"Machine learning is a field of AI in which systems learn patterns from data and use them to make predictions or decisions.",en:"Machine learning enables systems to learn patterns from data and make predictions.",analogy:"Instead of writing every rule by hand, people give a system examples so it can learn patterns.",example:"An email service can learn to identify spam by studying examples of messages.",q:"What does a machine learning system learn from?",opts:["Data and examples","Only the color of a case","Internet speed without data"],a:0},
+ {word:"Database",full:"Database",zone:6,ru:"A database is an organized collection of information. Data can be found, added, changed, and managed in it.",en:"A database is an organized collection of data that can be accessed and updated.",analogy:"It is like a digital library where information is organized so you can find what you need.",example:"An online store can keep product and order information in a database.",q:"What is a database?",opts:["An organized collection of information","A drawing program","A cable used to connect a display"],a:0}
+];
+const zones=[
+ ["AI Laboratory","AI, ML, LLM","Основы искусственного интеллекта"],
+ ["Digital World","Token, Prompt, Context","Как AI работает с информацией"],
+ ["Training Center","Distillation, Fine-tuning, Inference","Как обучаются и работают модели"],
+ ["Network City","API, HTTP, JSON","Как программы общаются друг с другом"],
+ ["Agent Headquarters","Agents, MCP, Tools","AI-агенты и инструменты"],
+ ["Developer Zone","HTML, CSS, JavaScript","Основы создания приложений"],
+ ["Technology Core","RAG, Embeddings, Vector DB","Продвинутые технологии"]
+];
+let xp=0,coins=0,learned=new Set(),quizDone=new Set(),quizIndex=0;
+function load(){try{let s=JSON.parse(localStorage.getItem("vrpg-save")||"{}");xp=s.xp||0;coins=s.coins||0;learned=new Set(s.learned||[]);quizDone=new Set(s.quizDone||[])}catch(e){}}
+function save(){localStorage.setItem("vrpg-save",JSON.stringify({xp,coins,learned:[...learned],quizDone:[...quizDone]}));updateStats()}
+function level(){return Math.floor(xp/100)+1}
+function updateStats(){document.getElementById("level").textContent=level();document.getElementById("xp").textContent=xp;document.getElementById("coins").textContent=coins;document.getElementById("statLevel").textContent=level();document.getElementById("statXP").textContent=xp+" XP";document.getElementById("statCoins").textContent=coins;document.getElementById("statWords").textContent=learned.size}
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));let titles={dashboard:["Welcome to the Academy","Your journey into AI, IT and programming starts here."],academy:["Academy Library","Discover technology concepts, one term at a time."],dictionary:["Personal Dictionary","Your collection of studied vocabulary."],missions:["Mission Center","Test what you understand and earn XP."],lesson:["Knowledge Module","Learn a concept and mark it as studied."]};document.getElementById("pageTitle").textContent=titles[id][0];document.getElementById("pageSub").textContent=titles[id][1];if(id==="dictionary")renderDictionary();if(id==="missions")renderQuiz()}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function renderWorld(){document.getElementById("world").innerHTML=zones.map((z,i)=>{let available=i===0||learned.size>=i*2;return `<div class="zone ${available?"":"locked"}"><div class="num">ZONE 0${i+1}</div><h3>${z[0]}</h3><p>${z[1]}<br>${z[2]}</p><button ${available?"":"disabled"} onclick="showPage('academy')">${available?"Explore zone":"🔒 Locked"}</button></div>`}).join("")}
+function renderTerms(){document.getElementById("termGrid").innerHTML=terms.map(t=>`<div class="term"><h3>${t.word}</h3><small>${t.full}</small><p>${t.ru}</p><button onclick="openTerm('${t.word}')">${learned.has(t.word)?"Review term":"Study term"} →</button></div>`).join("")}
+function renderDictionary(){let list=terms.filter(t=>learned.has(t.word));document.getElementById("dictionaryGrid").innerHTML=list.length?list.map(t=>`<div class="term"><h3>${t.word}</h3><small>${t.full}</small><p>${t.ru}</p><button onclick="openTerm('${t.word}')">Review →</button></div>`).join(""):'<p class="empty">Your dictionary is empty for now. Study your first term in the Academy to add it here.</p>'}
+function openTerm(word){let t=terms.find(x=>x.word===word);if(!t)return;showPage("lesson");document.getElementById("lessonPanel").innerHTML=`<span class="badge">VOCABULARY ENTRY · ZONE 0${t.zone}</span><h2 style="font-size:32px;color:var(--cyan);margin-top:14px">${t.word}</h2><div class="translation">${t.full}</div><h3 style="margin-top:22px">Simple explanation</h3><p class="definition">${t.ru}</p><h3 style="margin-top:18px">English explanation</h3><p class="definition">${t.en}</p><div class="example"><b>💡 Analogy:</b><br>${t.analogy}</div><div class="example"><b>Real-life example:</b><br>${t.example}</div><button class="primary" onclick="markLearned('${t.word}')">${learned.has(t.word)?"✓ Already studied":"I UNDERSTAND · +20 XP"}</button>`}
+function markLearned(word){if(!learned.has(word)){learned.add(word);xp+=20;coins+=5;save();renderTerms();renderWorld();renderDictionary();openTerm(word)}}
+function renderQuiz(){let available=terms.filter(t=>!quizDone.has(t.word));if(!available.length){document.getElementById("quizArea").innerHTML='<p class="empty">Excellent! You completed all current questions. Revisit the Academy to study more terms.</p>';return}let t=available[quizIndex%available.length];document.getElementById("quizArea").innerHTML=`<p style="color:var(--cyan);font-size:12px;margin-top:20px">QUESTION ${quizDone.size+1} · ${t.word}</p><h3>${t.q}</h3><div class="options">${t.opts.map((o,i)=>`<button onclick="answerQuiz('${t.word}',${i},${t.a},this)">${o}</button>`).join("")}</div><div class="feedback" id="feedback"></div><button class="secondary" id="nextQuiz" style="display:none" onclick="renderQuiz()">Next question →</button>`}
+function answerQuiz(word,choice,correct,btn){let buttons=document.querySelectorAll(".options button");buttons.forEach(b=>b.disabled=true);if(choice===correct){btn.classList.add("correct");document.getElementById("feedback").textContent="Correct! +15 XP and +5 coins. Great work.";if(!quizDone.has(word)){quizDone.add(word);xp+=15;coins+=5;save()}}else{btn.classList.add("wrong");buttons[correct].classList.add("correct");document.getElementById("feedback").textContent="Not quite. Read the explanation in the Academy, then try another question."}document.getElementById("nextQuiz").style.display="inline-block"}
+load();updateStats();renderWorld();renderTerms();
+</script>
+</body>
+</html>
